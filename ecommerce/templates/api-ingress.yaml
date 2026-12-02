@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+
+metadata:
+  name: {{ .Values.api.ingress.name }}
+
+spec:
+  ingressClassName: {{ .Values.api.ingress.className }}
+
+  rules:
+    - http:
+        paths:
+          - path: {{ .Values.api.ingress.path }}
+            pathType: {{ .Values.api.ingress.pathType }}
+
+            backend:
+              service:
+                name: {{ .Values.api.service.name }}
+                port:
+                  number: {{ .Values.api.service.port }}

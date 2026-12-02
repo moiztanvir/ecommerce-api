@@ -1,0 +1,55 @@
+# FastAPI configuration
+api:
+  name: ecommerce-api
+
+  replicaCount: 1
+
+  image:
+    repository: ecommerce-api
+    tag: v2
+    pullPolicy: IfNotPresent
+
+  containerPort: 8000
+
+  service:
+    name: ecommerce-api-service
+    type: ClusterIP
+    port: 8000
+
+  ingress:
+    enabled: true
+    name: ecommerce-api-ingress
+    className: traefik
+    path: /
+    pathType: Prefix
+
+# PostgreSQL configuration
+postgres:
+  name: postgres
+
+  image:
+    repository: postgres
+    tag: "16"
+    pullPolicy: IfNotPresent
+
+  replicaCount: 1
+
+  containerPort: 5432
+
+  service:
+    name: postgres
+    type: ClusterIP
+    port: 5432
+
+  auth:
+    username: postgres
+    database: ecommerce
+    existingSecret: ecommerce-db-secret
+    passwordKey: POSTGRES_PASSWORD
+    databaseUrlKey: DATABASE_URL
+
+  persistence:
+    enabled: true
+    existingClaim: postgres-pvc-recovered
+    mountPath: /var/lib/postgresql/data
+    

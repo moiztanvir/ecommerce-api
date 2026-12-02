@@ -1,0 +1,21 @@
+# FastAPI and ASGI server
+fastapi
+uvicorn[standard]
+
+# Database: SQLAlchemy, PostgreSQL, migrations
+SQLAlchemy[asyncio]
+asyncpg
+greenlet
+alembic
+
+# Validation and configuration
+pydantic[email]
+pydantic-settings
+
+# Authentication and password hashing
+PyJWT[crypto]
+pwdlib[argon2]
+
+# Environment and OAuth2 form parsing
+python-dotenv
+python-multipart
